@@ -410,7 +410,7 @@ public class MainActivity : Activity
         gd.SetCornerRadius(radiusDp * _density);
         if (stroke.HasValue)
         {
-            gd.SetStroke((int)Math.Max(1f, _density), stroke.Value.ToArgb());
+         gd.SetStroke((int)Math.Max(1f, _density), Android.Content.Res.ColorStateList.ValueOf(stroke.Value));
         }
         return gd;
     }
