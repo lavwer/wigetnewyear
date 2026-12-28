@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+  <item
+      android:width="5dp"
+      android:height="5dp"
+      android:left="18dp"
+      android:top="59dp">
+    <shape android:shape="oval">
+      <solid android:color="#70FFFFFF" />
+    </shape>
+  </item>
+  <item
+      android:width="4dp"
+      android:height="4dp"
+      android:left="51dp"
+      android:top="75dp">
+    <shape android:shape="oval">
+      <solid android:color="#55FFFFFF" />
+    </shape>
+  </item>
+  <item
+      android:width="6dp"
+      android:height="6dp"
+      android:left="90dp"
+      android:top="63dp">
+    <shape android:shape="oval">
+      <solid android:color="#68FFFFFF" />
+    </shape>
+  </item>
+  <item
+      android:width="4dp"
+      android:height="4dp"
+      android:left="138dp"
+      android:top="89dp">
+    <shape android:shape="oval">
+      <solid android:color="#50FFFFFF" />
+    </shape>
+  </item>
+  <item
+      android:width="5dp"
+      android:height="5dp"
+      android:left="183dp"
+      android:top="65dp">
+    <shape android:shape="oval">
+      <solid android:color="#70FFFFFF" />
+    </shape>
+  </item>
+  <item
+      android:width="4dp"
+      android:height="4dp"
+      android:left="232dp"
+      android:top="81dp">
+    <shape android:shape="oval">
+      <solid android:color="#55FFFFFF" />
+    </shape>
+  </item>
+  <item
+      android:width="5dp"
+      android:height="5dp"
+      android:left="280dp"
+      android:top="61dp">
+    <shape android:shape="oval">
+      <solid android:color="#64FFFFFF" />
+    </shape>
+  </item>
+  <item
+      android:width="4dp"
+      android:height="4dp"
+      android:left="32dp"
+      android:top="107dp">
+    <shape android:shape="oval">
+      <solid android:color="#4AFFFFFF" />
+    </shape>
+  </item>
+  <item
+      android:width="5dp"
+      android:height="5dp"
+      android:left="113dp"
+      android:top="1dp">
+    <shape android:shape="oval">
+      <solid android:color="#60FFFFFF" />
+    </shape>
+  </item>
+  <item
+      android:width="4dp"
+      android:height="4dp"
+      android:left="208dp"
+      android:top="109dp">
+    <shape android:shape="oval">
+      <solid android:color="#50FFFFFF" />
+    </shape>
+  </item>
+  <item
+      android:width="5dp"
+      android:height="5dp"
+      android:left="258dp"
+      android:top="7dp">
+    <shape android:shape="oval">
+      <solid android:color="#5CFFFFFF" />
+    </shape>
+  </item>
+  <item
+      android:width="3dp"
+      android:height="3dp"
+      android:left="70dp"
+      android:top="25dp">
+    <shape android:shape="oval">
+      <solid android:color="#45FFFFFF" />
+    </shape>
+  </item>
+</layer-list>

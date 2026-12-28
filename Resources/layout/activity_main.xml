@@ -1,0 +1,806 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/default_bg">
+
+  <!-- Animated Expressive shapes + soft falling snow -->
+  <com.cozywinter.newyearcountdown.ExpressiveBackdropView
+      android:id="@+id/backdropView"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent" />
+
+  <ScrollView
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:fillViewport="true"
+      android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="18dp"
+        android:paddingRight="18dp"
+        android:paddingTop="24dp"
+        android:paddingBottom="28dp">
+
+      <!-- Top bar: pill 2027 left, pill "Тон" right (like video frame 00:04 & 00:12) -->
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:gravity="center_vertical"
+          android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/pillYear"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="14dp"
+            android:paddingRight="14dp">
+
+          <ImageView
+              android:id="@+id/imgYearIcon"
+              android:layout_width="16dp"
+              android:layout_height="16dp"
+              android:contentDescription="Ёлочка"
+              android:src="@drawable/ic_tree" />
+
+          <TextView
+              android:id="@+id/txtYearPill"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_marginStart="6dp"
+              android:text="2027"
+              android:textSize="13sp"
+              android:textStyle="bold" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <LinearLayout
+            android:id="@+id/btnToneMenu"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="12dp"
+            android:paddingRight="14dp">
+
+          <com.cozywinter.newyearcountdown.ExpressiveShapeView
+              android:id="@+id/toneMenuDot"
+              android:layout_width="14dp"
+              android:layout_height="14dp" />
+
+          <TextView
+              android:id="@+id/txtToneBtn"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_marginStart="7dp"
+              android:text="Тон"
+              android:textSize="13sp"
+              android:textStyle="bold" />
+        </LinearLayout>
+      </LinearLayout>
+
+      <!-- Hero rotating scalloped cookie badge (like video 00:00) -->
+      <FrameLayout
+          android:layout_width="216dp"
+          android:layout_height="216dp"
+          android:layout_gravity="center_horizontal"
+          android:layout_marginTop="14dp">
+
+        <com.cozywinter.newyearcountdown.ExpressiveShapeView
+            android:id="@+id/heroCookie"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical">
+
+          <ImageView
+              android:id="@+id/imgHeroIcon"
+              android:layout_width="24dp"
+              android:layout_height="24dp"
+              android:contentDescription="Снежинка"
+              android:src="@drawable/ic_snowflake" />
+
+          <TextView
+              android:id="@+id/txtHeroDays"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:includeFontPadding="false"
+              android:text="0"
+              android:textSize="58sp"
+              android:textStyle="bold" />
+
+          <TextView
+              android:id="@+id/txtHeroLabel"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:text="дней до 2027"
+              android:textSize="13sp"
+              android:textStyle="bold" />
+        </LinearLayout>
+      </FrameLayout>
+
+      <!-- Live clock pill (ЧЧ : ММ : СС) -->
+      <TextView
+          android:id="@+id/txtLiveClock"
+          android:layout_width="wrap_content"
+          android:layout_height="38dp"
+          android:layout_gravity="center_horizontal"
+          android:layout_marginTop="8dp"
+          android:gravity="center"
+          android:paddingLeft="20dp"
+          android:paddingRight="20dp"
+          android:text="00 : 00 : 00"
+          android:textSize="17sp"
+          android:textStyle="bold" />
+
+      <!-- Wavy Expressive year progress bar (like video 00:01-00:04) -->
+      <LinearLayout
+          android:id="@+id/cardProgress"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="16dp"
+          android:orientation="vertical"
+          android:paddingLeft="18dp"
+          android:paddingRight="18dp"
+          android:paddingTop="14dp"
+          android:paddingBottom="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+          <TextView
+              android:id="@+id/txtProgressTitle"
+              android:layout_width="0dp"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:text="Прогресс года"
+              android:textSize="13sp"
+              android:textStyle="bold" />
+
+          <TextView
+              android:id="@+id/txtProgressPercent"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:text="0.0%"
+              android:textSize="14sp"
+              android:textStyle="bold" />
+        </LinearLayout>
+
+        <com.cozywinter.newyearcountdown.WavyProgressView
+            android:id="@+id/wavyProgress"
+            android:layout_width="match_parent"
+            android:layout_height="28dp"
+            android:layout_marginTop="6dp" />
+      </LinearLayout>
+
+      <!-- 2-column Expressive tile grid (like video Phone Cases grid) -->
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="12dp"
+          android:orientation="horizontal">
+
+        <!-- Tile 1: Pin 2x2 -->
+        <LinearLayout
+            android:id="@+id/tileAddCompact"
+            android:layout_width="0dp"
+            android:layout_height="108dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="6dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+          <FrameLayout
+              android:layout_width="44dp"
+              android:layout_height="44dp">
+
+            <com.cozywinter.newyearcountdown.ExpressiveShapeView
+                android:id="@+id/badgeCompact"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <ImageView
+                android:id="@+id/iconCompact"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center"
+                android:contentDescription="Компактный виджет"
+                android:src="@drawable/ic_gift" />
+          </FrameLayout>
+
+          <TextView
+              android:id="@+id/txtTileCompact"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_marginTop="8dp"
+              android:text="Виджет 2×2"
+              android:textSize="13sp"
+              android:textStyle="bold" />
+
+          <TextView
+              android:id="@+id/txtTileCompactSub"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:text="Добавить"
+              android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- Tile 2: Pin 4x2 -->
+        <LinearLayout
+            android:id="@+id/tileAddWide"
+            android:layout_width="0dp"
+            android:layout_height="108dp"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+          <FrameLayout
+              android:layout_width="44dp"
+              android:layout_height="44dp">
+
+            <com.cozywinter.newyearcountdown.ExpressiveShapeView
+                android:id="@+id/badgeWide"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <ImageView
+                android:id="@+id/iconWide"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center"
+                android:contentDescription="Широкий виджет"
+                android:src="@drawable/ic_tree" />
+          </FrameLayout>
+
+          <TextView
+              android:id="@+id/txtTileWide"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_marginTop="8dp"
+              android:text="Виджет 4×2"
+              android:textSize="13sp"
+              android:textStyle="bold" />
+
+          <TextView
+              android:id="@+id/txtTileWideSub"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:text="Добавить"
+              android:textSize="11sp" />
+        </LinearLayout>
+      </LinearLayout>
+
+      <!-- Expressive toggle rows -->
+      <LinearLayout
+          android:id="@+id/cardToggles"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="12dp"
+          android:orientation="vertical"
+          android:paddingLeft="16dp"
+          android:paddingRight="16dp"
+          android:paddingTop="12dp"
+          android:paddingBottom="12dp">
+
+        <!-- Row: Snow on widgets -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+          <FrameLayout
+              android:layout_width="34dp"
+              android:layout_height="34dp">
+
+            <com.cozywinter.newyearcountdown.ExpressiveShapeView
+                android:id="@+id/badgeSnowToggle"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <ImageView
+                android:id="@+id/iconSnowToggle"
+                android:layout_width="17dp"
+                android:layout_height="17dp"
+                android:layout_gravity="center"
+                android:contentDescription="Снег"
+                android:src="@drawable/ic_snowflake" />
+          </FrameLayout>
+
+          <TextView
+              android:id="@+id/txtSnowToggle"
+              android:layout_width="0dp"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:layout_marginStart="12dp"
+              android:text="Снег на виджете"
+              android:textSize="14sp"
+              android:textStyle="bold" />
+
+          <com.cozywinter.newyearcountdown.ExpressiveToggleView
+              android:id="@+id/toggleWidgetSnow"
+              android:layout_width="58dp"
+              android:layout_height="32dp" />
+        </LinearLayout>
+
+        <!-- Row: Cozy phrase -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="6dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+          <FrameLayout
+              android:layout_width="34dp"
+              android:layout_height="34dp">
+
+            <com.cozywinter.newyearcountdown.ExpressiveShapeView
+                android:id="@+id/badgePhraseToggle"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <ImageView
+                android:id="@+id/iconPhraseToggle"
+                android:layout_width="17dp"
+                android:layout_height="17dp"
+                android:layout_gravity="center"
+                android:contentDescription="Фраза"
+                android:src="@drawable/ic_sparkles" />
+          </FrameLayout>
+
+          <TextView
+              android:id="@+id/txtPhraseToggle"
+              android:layout_width="0dp"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:layout_marginStart="12dp"
+              android:text="Уютная фраза"
+              android:textSize="14sp"
+              android:textStyle="bold" />
+
+          <com.cozywinter.newyearcountdown.ExpressiveToggleView
+              android:id="@+id/togglePhrase"
+              android:layout_width="58dp"
+              android:layout_height="32dp" />
+        </LinearLayout>
+      </LinearLayout>
+
+      <!-- Cozy Tip Card with cookie sparkle badge (like video 00:22) -->
+      <LinearLayout
+          android:id="@+id/cardTip"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="12dp"
+          android:gravity="center_vertical"
+          android:orientation="horizontal"
+          android:padding="14dp">
+
+        <FrameLayout
+            android:layout_width="40dp"
+            android:layout_height="40dp">
+
+          <com.cozywinter.newyearcountdown.ExpressiveShapeView
+              android:id="@+id/badgeTip"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent" />
+
+          <ImageView
+              android:id="@+id/iconTip"
+              android:layout_width="19dp"
+              android:layout_height="19dp"
+              android:layout_gravity="center"
+              android:contentDescription="Совет дня"
+              android:src="@drawable/ic_sparkles" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:orientation="vertical">
+
+          <TextView
+              android:id="@+id/txtTipTitle"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:text="Настроение дня"
+              android:textSize="13sp"
+              android:textStyle="bold" />
+
+          <TextView
+              android:id="@+id/txtTipBody"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_marginTop="2dp"
+              android:text="Скоро мандарины, тёплый плед и огоньки"
+              android:textSize="12sp" />
+        </LinearLayout>
+      </LinearLayout>
+
+      <!-- Bottom 5-tone selector bar (active wrapped in rotating cookie, like video 00:08-00:11) -->
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="16dp"
+          android:gravity="center"
+          android:orientation="horizontal">
+
+        <FrameLayout
+            android:id="@+id/toneSlot0"
+            android:layout_width="54dp"
+            android:layout_height="54dp"
+            android:layout_marginLeft="3dp"
+            android:layout_marginRight="3dp"
+            android:clickable="true"
+            android:focusable="true">
+
+          <com.cozywinter.newyearcountdown.ExpressiveShapeView
+              android:id="@+id/toneRing0"
+              android:layout_width="54dp"
+              android:layout_height="54dp"
+              android:visibility="invisible" />
+
+          <com.cozywinter.newyearcountdown.ExpressiveShapeView
+              android:id="@+id/toneDot0"
+              android:layout_width="32dp"
+              android:layout_height="32dp"
+              android:layout_gravity="center" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/toneSlot1"
+            android:layout_width="54dp"
+            android:layout_height="54dp"
+            android:layout_marginLeft="3dp"
+            android:layout_marginRight="3dp"
+            android:clickable="true"
+            android:focusable="true">
+
+          <com.cozywinter.newyearcountdown.ExpressiveShapeView
+              android:id="@+id/toneRing1"
+              android:layout_width="54dp"
+              android:layout_height="54dp"
+              android:visibility="invisible" />
+
+          <com.cozywinter.newyearcountdown.ExpressiveShapeView
+              android:id="@+id/toneDot1"
+              android:layout_width="32dp"
+              android:layout_height="32dp"
+              android:layout_gravity="center" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/toneSlot2"
+            android:layout_width="54dp"
+            android:layout_height="54dp"
+            android:layout_marginLeft="3dp"
+            android:layout_marginRight="3dp"
+            android:clickable="true"
+            android:focusable="true">
+
+          <com.cozywinter.newyearcountdown.ExpressiveShapeView
+              android:id="@+id/toneRing2"
+              android:layout_width="54dp"
+              android:layout_height="54dp"
+              android:visibility="invisible" />
+
+          <com.cozywinter.newyearcountdown.ExpressiveShapeView
+              android:id="@+id/toneDot2"
+              android:layout_width="32dp"
+              android:layout_height="32dp"
+              android:layout_gravity="center" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/toneSlot3"
+            android:layout_width="54dp"
+            android:layout_height="54dp"
+            android:layout_marginLeft="3dp"
+            android:layout_marginRight="3dp"
+            android:clickable="true"
+            android:focusable="true">
+
+          <com.cozywinter.newyearcountdown.ExpressiveShapeView
+              android:id="@+id/toneRing3"
+              android:layout_width="54dp"
+              android:layout_height="54dp"
+              android:visibility="invisible" />
+
+          <com.cozywinter.newyearcountdown.ExpressiveShapeView
+              android:id="@+id/toneDot3"
+              android:layout_width="32dp"
+              android:layout_height="32dp"
+              android:layout_gravity="center" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/toneSlot4"
+            android:layout_width="54dp"
+            android:layout_height="54dp"
+            android:layout_marginLeft="3dp"
+            android:layout_marginRight="3dp"
+            android:clickable="true"
+            android:focusable="true">
+
+          <com.cozywinter.newyearcountdown.ExpressiveShapeView
+              android:id="@+id/toneRing4"
+              android:layout_width="54dp"
+              android:layout_height="54dp"
+              android:visibility="invisible" />
+
+          <com.cozywinter.newyearcountdown.ExpressiveShapeView
+              android:id="@+id/toneDot4"
+              android:layout_width="32dp"
+              android:layout_height="32dp"
+              android:layout_gravity="center" />
+        </FrameLayout>
+      </LinearLayout>
+
+    </LinearLayout>
+  </ScrollView>
+
+  <!-- Floating "Тон" menu overlay (matching video frame 00:12-00:13) -->
+  <FrameLayout
+      android:id="@+id/toneMenuOverlay"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:background="#66000000"
+      android:clickable="true"
+      android:focusable="true"
+      android:visibility="gone">
+
+    <LinearLayout
+        android:id="@+id/toneMenuCard"
+        android:layout_width="216dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="68dp"
+        android:layout_marginEnd="18dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+      <!-- 5 Tone menu items -->
+      <LinearLayout
+          android:id="@+id/menuTone0"
+          android:layout_width="match_parent"
+          android:layout_height="40dp"
+          android:clickable="true"
+          android:focusable="true"
+          android:gravity="center_vertical"
+          android:orientation="horizontal"
+          android:paddingLeft="10dp"
+          android:paddingRight="10dp">
+
+        <com.cozywinter.newyearcountdown.ExpressiveShapeView
+            android:id="@+id/menuDot0"
+            android:layout_width="16dp"
+            android:layout_height="16dp" />
+
+        <TextView
+            android:id="@+id/menuText0"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:text="Красный"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/menuCheck0"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:contentDescription="Выбрано"
+            android:src="@drawable/ic_check"
+            android:visibility="invisible" />
+      </LinearLayout>
+
+      <LinearLayout
+          android:id="@+id/menuTone1"
+          android:layout_width="match_parent"
+          android:layout_height="40dp"
+          android:clickable="true"
+          android:focusable="true"
+          android:gravity="center_vertical"
+          android:orientation="horizontal"
+          android:paddingLeft="10dp"
+          android:paddingRight="10dp">
+
+        <com.cozywinter.newyearcountdown.ExpressiveShapeView
+            android:id="@+id/menuDot1"
+            android:layout_width="16dp"
+            android:layout_height="16dp" />
+
+        <TextView
+            android:id="@+id/menuText1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:text="Зелёный"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/menuCheck1"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:contentDescription="Выбрано"
+            android:src="@drawable/ic_check"
+            android:visibility="invisible" />
+      </LinearLayout>
+
+      <LinearLayout
+          android:id="@+id/menuTone2"
+          android:layout_width="match_parent"
+          android:layout_height="40dp"
+          android:clickable="true"
+          android:focusable="true"
+          android:gravity="center_vertical"
+          android:orientation="horizontal"
+          android:paddingLeft="10dp"
+          android:paddingRight="10dp">
+
+        <com.cozywinter.newyearcountdown.ExpressiveShapeView
+            android:id="@+id/menuDot2"
+            android:layout_width="16dp"
+            android:layout_height="16dp" />
+
+        <TextView
+            android:id="@+id/menuText2"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:text="Синий"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/menuCheck2"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:contentDescription="Выбрано"
+            android:src="@drawable/ic_check"
+            android:visibility="invisible" />
+      </LinearLayout>
+
+      <LinearLayout
+          android:id="@+id/menuTone3"
+          android:layout_width="match_parent"
+          android:layout_height="40dp"
+          android:clickable="true"
+          android:focusable="true"
+          android:gravity="center_vertical"
+          android:orientation="horizontal"
+          android:paddingLeft="10dp"
+          android:paddingRight="10dp">
+
+        <com.cozywinter.newyearcountdown.ExpressiveShapeView
+            android:id="@+id/menuDot3"
+            android:layout_width="16dp"
+            android:layout_height="16dp" />
+
+        <TextView
+            android:id="@+id/menuText3"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:text="Фиолетовый"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/menuCheck3"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:contentDescription="Выбрано"
+            android:src="@drawable/ic_check"
+            android:visibility="invisible" />
+      </LinearLayout>
+
+      <LinearLayout
+          android:id="@+id/menuTone4"
+          android:layout_width="match_parent"
+          android:layout_height="40dp"
+          android:clickable="true"
+          android:focusable="true"
+          android:gravity="center_vertical"
+          android:orientation="horizontal"
+          android:paddingLeft="10dp"
+          android:paddingRight="10dp">
+
+        <com.cozywinter.newyearcountdown.ExpressiveShapeView
+            android:id="@+id/menuDot4"
+            android:layout_width="16dp"
+            android:layout_height="16dp" />
+
+        <TextView
+            android:id="@+id/menuText4"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:text="Серый"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/menuCheck4"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:contentDescription="Выбрано"
+            android:src="@drawable/ic_check"
+            android:visibility="invisible" />
+      </LinearLayout>
+
+      <!-- Light / Dark segmented switcher inside menu -->
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="38dp"
+          android:layout_marginTop="8dp"
+          android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/btnModeLight"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginEnd="3dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:text="Светлая"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnModeDark"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginStart="3dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:text="Тёмная"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+      </LinearLayout>
+
+    </LinearLayout>
+  </FrameLayout>
+
+</FrameLayout>

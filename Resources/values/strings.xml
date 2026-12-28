@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Новый год</string>
+  <string name="widget_compact_name">До Нового года (2×2)</string>
+  <string name="widget_wide_name">Новогодний отсчёт и год (4×2)</string>
+  <string name="widget_compact_desc">Компактный Expressive-виджет с числом дней до Нового года</string>
+  <string name="widget_wide_desc">Широкий Expressive-виджет с днями, часами, минутами и прогрессом года</string>
+</resources>

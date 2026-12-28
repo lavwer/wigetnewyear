@@ -1,0 +1,127 @@
+using Android.Content;
+using Android.Graphics;
+using Android.Runtime;
+using Android.Util;
+using Android.Views;
+
+namespace NewYearCountdownM3;
+
+[Register("com.cozywinter.newyearcountdown.WavyProgressView")]
+public sealed class WavyProgressView : View
+{
+    private readonly global::Android.Graphics.Path _wavePath = new();
+    private readonly Paint _wavePaint = new(PaintFlags.AntiAlias);
+    private readonly Paint _trackPaint = new(PaintFlags.AntiAlias);
+
+    private float _progress = 0.5f;
+    private Color _waveColor = Color.Rgb(0xF2, 0xB8, 0xC6);
+    private Color _trackColor = Color.Rgb(0x42, 0x24, 0x2D);
+    private float _density = 1f;
+    private bool _running;
+
+    public WavyProgressView(Context context) : base(context) => Init(context);
+    public WavyProgressView(Context context, IAttributeSet? attrs) : base(context, attrs) => Init(context);
+    public WavyProgressView(Context context, IAttributeSet? attrs, int defStyleAttr) : base(context, attrs, defStyleAttr) => Init(context);
+    private WavyProgressView(IntPtr javaReference, JniHandleOwnership transfer) : base(javaReference, transfer) => InitPaints();
+
+    private void Init(Context context)
+    {
+        _density = context.Resources?.DisplayMetrics?.Density ?? 1f;
+        InitPaints();
+    }
+
+    private void InitPaints()
+    {
+        _wavePaint.SetStyle(Paint.Style.Stroke);
+        _wavePaint.StrokeWidth = 5.5f * _density;
+        _wavePaint.StrokeCap = Paint.Cap.Round;
+        _wavePaint.StrokeJoin = Paint.Join.Round;
+
+        _trackPaint.SetStyle(Paint.Style.Stroke);
+        _trackPaint.StrokeWidth = 4.0f * _density;
+        _trackPaint.StrokeCap = Paint.Cap.Round;
+    }
+
+    public void SetProgress(float value)
+    {
+        _progress = Math.Clamp(value, 0f, 1f);
+        Invalidate();
+    }
+
+    public void SetColors(Color waveColor, Color trackColor)
+    {
+        _waveColor = waveColor;
+        _trackColor = trackColor;
+        Invalidate();
+    }
+
+    public void StartAnimation()
+    {
+        if (_running) return;
+        _running = true;
+        PostInvalidateOnAnimation();
+    }
+
+    public void StopAnimation()
+    {
+        _running = false;
+    }
+
+    protected override void OnDraw(Canvas canvas)
+    {
+        base.OnDraw(canvas);
+        float w = Width;
+        float h = Height;
+        if (w <= 0 || h <= 0) return;
+
+        float pad = 8f * _density;
+        float startX = pad;
+        float endX = Math.Max(startX + 1f, w - pad);
+        float cy = h * 0.5f;
+        float activeEndX = startX + (endX - startX) * _progress;
+
+        // Remaining flat track
+        _trackPaint.Color = _trackColor;
+        if (activeEndX + 8f * _density < endX)
+        {
+            canvas.DrawLine(activeEndX + 8f * _density, cy, endX, cy, _trackPaint);
+        }
+
+        // Animated sinusoidal Expressive progress wave
+        float amp = Math.Min(h * 0.28f, 6.5f * _density);
+        float wavelength = 34f * _density;
+        float phase = (Environment.TickCount64 * 0.001f) * 3.2f;
+
+        _wavePath.Reset();
+        float step = 2.5f * _density;
+        bool first = true;
+        for (float x = startX; x <= activeEndX; x += step)
+        {
+            float y = cy + (float)Math.Sin(((x - startX) / wavelength) * Math.PI * 2.0 - phase) * amp;
+            if (first)
+            {
+                _wavePath.MoveTo(x, y);
+                first = false;
+            }
+            else
+            {
+                _wavePath.LineTo(x, y);
+            }
+        }
+
+        float endY = cy + (float)Math.Sin(((activeEndX - startX) / wavelength) * Math.PI * 2.0 - phase) * amp;
+        if (first)
+        {
+            _wavePath.MoveTo(startX, cy);
+        }
+        _wavePath.LineTo(activeEndX, endY);
+
+        _wavePaint.Color = _waveColor;
+        canvas.DrawPath(_wavePath, _wavePaint);
+
+        if (_running)
+        {
+            PostInvalidateOnAnimation();
+        }
+    }
+}
