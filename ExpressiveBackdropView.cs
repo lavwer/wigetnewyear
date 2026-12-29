@@ -95,7 +95,6 @@ public sealed class ExpressiveBackdropView : View
     }
 
     internal void ApplyTheme(ExpressiveTheme theme)
-
     {
         _accentColor = theme.Accent;
         _primaryColor = theme.Primary;

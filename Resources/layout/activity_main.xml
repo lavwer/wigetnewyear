@@ -193,77 +193,77 @@
             android:layout_marginTop="6dp" />
       </LinearLayout>
 
-      <!-- 2-column Expressive tile grid (like video Phone Cases grid) -->
+      <!-- 2x2 Expressive widget pin grid (all 4 formats) -->
       <LinearLayout
           android:layout_width="match_parent"
           android:layout_height="wrap_content"
           android:layout_marginTop="12dp"
           android:orientation="horizontal">
 
-        <!-- Tile 1: Pin 2x2 -->
+        <!-- Tile 1: Cookie 2x2 -->
         <LinearLayout
-            android:id="@+id/tileAddCompact"
+            android:id="@+id/tileAddCookie"
             android:layout_width="0dp"
-            android:layout_height="108dp"
+            android:layout_height="104dp"
             android:layout_weight="1"
             android:layout_marginEnd="6dp"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
             android:orientation="vertical"
-            android:padding="12dp">
+            android:padding="10dp">
 
           <FrameLayout
-              android:layout_width="44dp"
-              android:layout_height="44dp">
+              android:layout_width="42dp"
+              android:layout_height="42dp">
 
             <com.cozywinter.newyearcountdown.ExpressiveShapeView
-                android:id="@+id/badgeCompact"
+                android:id="@+id/badgeCookie"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent" />
 
             <ImageView
-                android:id="@+id/iconCompact"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
+                android:id="@+id/iconCookie"
+                android:layout_width="19dp"
+                android:layout_height="19dp"
                 android:layout_gravity="center"
-                android:contentDescription="Компактный виджет"
-                android:src="@drawable/ic_gift" />
+                android:contentDescription="Виджет Звёздочка 2×2"
+                android:src="@drawable/ic_sparkles" />
           </FrameLayout>
 
           <TextView
-              android:id="@+id/txtTileCompact"
+              android:id="@+id/txtTileCookie"
               android:layout_width="wrap_content"
               android:layout_height="wrap_content"
-              android:layout_marginTop="8dp"
-              android:text="Виджет 2×2"
+              android:layout_marginTop="7dp"
+              android:text="Звёздочка 2×2"
               android:textSize="13sp"
               android:textStyle="bold" />
 
           <TextView
-              android:id="@+id/txtTileCompactSub"
+              android:id="@+id/txtTileCookieSub"
               android:layout_width="wrap_content"
               android:layout_height="wrap_content"
               android:text="Добавить"
               android:textSize="11sp" />
         </LinearLayout>
 
-        <!-- Tile 2: Pin 4x2 -->
+        <!-- Tile 2: Wide 4x2 -->
         <LinearLayout
             android:id="@+id/tileAddWide"
             android:layout_width="0dp"
-            android:layout_height="108dp"
+            android:layout_height="104dp"
             android:layout_weight="1"
             android:layout_marginStart="6dp"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
             android:orientation="vertical"
-            android:padding="12dp">
+            android:padding="10dp">
 
           <FrameLayout
-              android:layout_width="44dp"
-              android:layout_height="44dp">
+              android:layout_width="42dp"
+              android:layout_height="42dp">
 
             <com.cozywinter.newyearcountdown.ExpressiveShapeView
                 android:id="@+id/badgeWide"
@@ -272,10 +272,10 @@
 
             <ImageView
                 android:id="@+id/iconWide"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
+                android:layout_width="19dp"
+                android:layout_height="19dp"
                 android:layout_gravity="center"
-                android:contentDescription="Широкий виджет"
+                android:contentDescription="Полный виджет 4×2"
                 android:src="@drawable/ic_tree" />
           </FrameLayout>
 
@@ -283,13 +283,116 @@
               android:id="@+id/txtTileWide"
               android:layout_width="wrap_content"
               android:layout_height="wrap_content"
-              android:layout_marginTop="8dp"
-              android:text="Виджет 4×2"
+              android:layout_marginTop="7dp"
+              android:text="Полный 4×2"
               android:textSize="13sp"
               android:textStyle="bold" />
 
           <TextView
               android:id="@+id/txtTileWideSub"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:text="Добавить"
+              android:textSize="11sp" />
+        </LinearLayout>
+      </LinearLayout>
+
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="10dp"
+          android:orientation="horizontal">
+
+        <!-- Tile 3: Strip 4x1 -->
+        <LinearLayout
+            android:id="@+id/tileAddStrip"
+            android:layout_width="0dp"
+            android:layout_height="104dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="6dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="10dp">
+
+          <FrameLayout
+              android:layout_width="42dp"
+              android:layout_height="42dp">
+
+            <com.cozywinter.newyearcountdown.ExpressiveShapeView
+                android:id="@+id/badgeStrip"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <ImageView
+                android:id="@+id/iconStrip"
+                android:layout_width="19dp"
+                android:layout_height="19dp"
+                android:layout_gravity="center"
+                android:contentDescription="Виджет Лента 4×1"
+                android:src="@drawable/ic_snowflake" />
+          </FrameLayout>
+
+          <TextView
+              android:id="@+id/txtTileStrip"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_marginTop="7dp"
+              android:text="Лента 4×1"
+              android:textSize="13sp"
+              android:textStyle="bold" />
+
+          <TextView
+              android:id="@+id/txtTileStripSub"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:text="Добавить"
+              android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- Tile 4: Mini 2x1 -->
+        <LinearLayout
+            android:id="@+id/tileAddMini"
+            android:layout_width="0dp"
+            android:layout_height="104dp"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="10dp">
+
+          <FrameLayout
+              android:layout_width="42dp"
+              android:layout_height="42dp">
+
+            <com.cozywinter.newyearcountdown.ExpressiveShapeView
+                android:id="@+id/badgeMini"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <ImageView
+                android:id="@+id/iconMini"
+                android:layout_width="19dp"
+                android:layout_height="19dp"
+                android:layout_gravity="center"
+                android:contentDescription="Мини-виджет 2×1"
+                android:src="@drawable/ic_gift" />
+          </FrameLayout>
+
+          <TextView
+              android:id="@+id/txtTileMini"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_marginTop="7dp"
+              android:text="Мини 2×1"
+              android:textSize="13sp"
+              android:textStyle="bold" />
+
+          <TextView
+              android:id="@+id/txtTileMiniSub"
               android:layout_width="wrap_content"
               android:layout_height="wrap_content"
               android:text="Добавить"
@@ -340,7 +443,7 @@
               android:layout_height="wrap_content"
               android:layout_weight="1"
               android:layout_marginStart="12dp"
-              android:text="Снег на виджете"
+              android:text="Декор: снег и искорки"
               android:textSize="14sp"
               android:textStyle="bold" />
 

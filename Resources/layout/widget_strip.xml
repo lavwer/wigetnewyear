@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/wStripRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_widget_t0_dark">
+
+  <ImageView
+      android:id="@+id/wStripDecor"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:contentDescription="Декор"
+      android:scaleType="fitXY"
+      android:visibility="gone" />
+
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:gravity="center_vertical"
+      android:orientation="vertical"
+      android:paddingLeft="14dp"
+      android:paddingRight="14dp"
+      android:paddingTop="8dp"
+      android:paddingBottom="6dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+      <FrameLayout
+          android:layout_width="34dp"
+          android:layout_height="34dp">
+
+        <ImageView
+            android:id="@+id/wStripBadgeBg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="Бейдж"
+            android:src="@drawable/bg_widget_cookie" />
+
+        <ImageView
+            android:id="@+id/wStripIcon"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_gravity="center"
+            android:contentDescription="Ёлочка"
+            android:src="@drawable/ic_tree" />
+      </FrameLayout>
+
+      <LinearLayout
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:gravity="center"
+          android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/wStripDays"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:includeFontPadding="false"
+            android:text="3"
+            android:textColor="@color/default_text"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/wStripDaysPill"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_wpill_t0_dark"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp"
+            android:paddingTop="1dp"
+            android:paddingBottom="1dp"
+            android:text="дн"
+            android:textColor="@color/default_accent"
+            android:textSize="8sp"
+            android:textStyle="bold" />
+      </LinearLayout>
+
+      <LinearLayout
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:gravity="center"
+          android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/wStripHours"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:includeFontPadding="false"
+            android:text="05"
+            android:textColor="@color/default_text"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/wStripHoursPill"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_wpill_t0_dark"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp"
+            android:paddingTop="1dp"
+            android:paddingBottom="1dp"
+            android:text="ч"
+            android:textColor="@color/default_accent"
+            android:textSize="8sp"
+            android:textStyle="bold" />
+      </LinearLayout>
+
+      <LinearLayout
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:gravity="center"
+          android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/wStripMinutes"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:includeFontPadding="false"
+            android:text="14"
+            android:textColor="@color/default_text"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/wStripMinutesPill"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_wpill_t0_dark"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp"
+            android:paddingTop="1dp"
+            android:paddingBottom="1dp"
+            android:text="м"
+            android:textColor="@color/default_accent"
+            android:textSize="8sp"
+            android:textStyle="bold" />
+      </LinearLayout>
+
+      <TextView
+          android:id="@+id/wStripPercentPill"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:background="@drawable/bg_wpill_t0_dark"
+          android:paddingLeft="10dp"
+          android:paddingRight="10dp"
+          android:paddingTop="5dp"
+          android:paddingBottom="5dp"
+          android:text="99.1%"
+          android:textColor="@color/default_accent"
+          android:textSize="12sp"
+          android:textStyle="bold" />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/wStripWavyProgress"
+        android:layout_width="match_parent"
+        android:layout_height="12dp"
+        android:layout_marginTop="4dp"
+        android:contentDescription="Волнистый прогресс"
+        android:scaleType="fitXY" />
+  </LinearLayout>
+</FrameLayout>

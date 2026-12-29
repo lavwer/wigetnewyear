@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/wCookieRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_widget_t0_dark">
+
+  <!-- Optional static winter decor bitmap (zero animation, zero battery drain) -->
+  <ImageView
+      android:id="@+id/wCookieDecor"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:contentDescription="Декор"
+      android:scaleType="fitXY"
+      android:visibility="gone" />
+
+  <FrameLayout
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:padding="10dp">
+
+    <!-- Top-left mini cookie badge -->
+    <FrameLayout
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:layout_gravity="top|start">
+
+      <ImageView
+          android:id="@+id/wCookieMiniBadge"
+          android:layout_width="match_parent"
+          android:layout_height="match_parent"
+          android:contentDescription="Бейдж"
+          android:src="@drawable/bg_widget_cookie" />
+
+      <ImageView
+          android:id="@+id/wCookieTree"
+          android:layout_width="14dp"
+          android:layout_height="14dp"
+          android:layout_gravity="center"
+          android:contentDescription="Ёлочка"
+          android:src="@drawable/ic_tree" />
+    </FrameLayout>
+
+    <ImageView
+        android:id="@+id/wCookieSparkle"
+        android:layout_width="16dp"
+        android:layout_height="16dp"
+        android:layout_gravity="top|end"
+        android:contentDescription="Искра"
+        android:src="@drawable/ic_sparkles" />
+
+    <!-- Center hero scalloped cookie with days + pill label -->
+    <FrameLayout
+        android:layout_width="106dp"
+        android:layout_height="106dp"
+        android:layout_gravity="center"
+        android:layout_marginBottom="8dp">
+
+      <ImageView
+          android:id="@+id/wCookieHeroBg"
+          android:layout_width="match_parent"
+          android:layout_height="match_parent"
+          android:contentDescription="Звёздочка"
+          android:scaleType="fitCenter"
+          android:src="@drawable/bg_widget_cookie" />
+
+      <LinearLayout
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_gravity="center"
+          android:gravity="center"
+          android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/wCookieDays"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:includeFontPadding="false"
+            android:text="3"
+            android:textColor="@color/default_text"
+            android:textSize="38sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/wCookieDaysPill"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:background="@drawable/bg_wpill_t0_dark"
+            android:paddingLeft="9dp"
+            android:paddingRight="9dp"
+            android:paddingTop="2dp"
+            android:paddingBottom="2dp"
+            android:text="дня до 2027"
+            android:textColor="@color/default_text"
+            android:textSize="9sp"
+            android:textStyle="bold" />
+      </LinearLayout>
+    </FrameLayout>
+
+    <!-- Bottom year progress pill -->
+    <TextView
+        android:id="@+id/wCookieFooterPill"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:background="@drawable/bg_wpill_t0_dark"
+        android:paddingLeft="11dp"
+        android:paddingRight="11dp"
+        android:paddingTop="2dp"
+        android:paddingBottom="2dp"
+        android:text="99.1% года"
+        android:textColor="@color/default_accent"
+        android:textSize="10sp"
+        android:textStyle="bold" />
+  </FrameLayout>
+</FrameLayout>

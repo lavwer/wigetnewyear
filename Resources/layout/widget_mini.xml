@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/wMiniRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_widget_t0_dark">
+
+  <ImageView
+      android:id="@+id/wMiniDecor"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:contentDescription="Декор"
+      android:scaleType="fitXY"
+      android:visibility="gone" />
+
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:gravity="center_vertical"
+      android:orientation="horizontal"
+      android:paddingLeft="12dp"
+      android:paddingRight="12dp">
+
+    <FrameLayout
+        android:layout_width="38dp"
+        android:layout_height="38dp">
+
+      <ImageView
+          android:id="@+id/wMiniBadgeBg"
+          android:layout_width="match_parent"
+          android:layout_height="match_parent"
+          android:contentDescription="Бейдж"
+          android:src="@drawable/bg_widget_cookie" />
+
+      <ImageView
+          android:id="@+id/wMiniIcon"
+          android:layout_width="18dp"
+          android:layout_height="18dp"
+          android:layout_gravity="center"
+          android:contentDescription="Ёлочка"
+          android:src="@drawable/ic_tree" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical">
+
+      <TextView
+          android:id="@+id/wMiniDays"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:includeFontPadding="false"
+          android:text="3"
+          android:textColor="@color/default_text"
+          android:textSize="26sp"
+          android:textStyle="bold" />
+
+      <TextView
+          android:id="@+id/wMiniLabelPill"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:background="@drawable/bg_wpill_t0_dark"
+          android:paddingLeft="8dp"
+          android:paddingRight="8dp"
+          android:paddingTop="1dp"
+          android:paddingBottom="1dp"
+          android:text="до 2027"
+          android:textColor="@color/default_accent"
+          android:textSize="9sp"
+          android:textStyle="bold" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/wMiniPercentPill"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_wpill_t0_dark"
+        android:paddingLeft="8dp"
+        android:paddingRight="8dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
+        android:text="99%"
+        android:textColor="@color/default_accent"
+        android:textSize="11sp"
+        android:textStyle="bold" />
+  </LinearLayout>
+</FrameLayout>

@@ -41,17 +41,29 @@ public class MainActivity : Activity
     private TextView? _txtProgressTitle;
     private TextView? _txtProgressPercent;
 
-    private LinearLayout? _tileAddCompact;
-    private ExpressiveShapeView? _badgeCompact;
-    private ImageView? _iconCompact;
-    private TextView? _txtTileCompact;
-    private TextView? _txtTileCompactSub;
+    private LinearLayout? _tileAddCookie;
+    private ExpressiveShapeView? _badgeCookie;
+    private ImageView? _iconCookie;
+    private TextView? _txtTileCookie;
+    private TextView? _txtTileCookieSub;
 
     private LinearLayout? _tileAddWide;
     private ExpressiveShapeView? _badgeWide;
     private ImageView? _iconWide;
     private TextView? _txtTileWide;
     private TextView? _txtTileWideSub;
+
+    private LinearLayout? _tileAddStrip;
+    private ExpressiveShapeView? _badgeStrip;
+    private ImageView? _iconStrip;
+    private TextView? _txtTileStrip;
+    private TextView? _txtTileStripSub;
+
+    private LinearLayout? _tileAddMini;
+    private ExpressiveShapeView? _badgeMini;
+    private ImageView? _iconMini;
+    private TextView? _txtTileMini;
+    private TextView? _txtTileMiniSub;
 
     private LinearLayout? _cardToggles;
     private ExpressiveShapeView? _badgeSnowToggle;
@@ -129,17 +141,29 @@ public class MainActivity : Activity
         _txtProgressTitle = FindViewById<TextView>(Resource.Id.txtProgressTitle);
         _txtProgressPercent = FindViewById<TextView>(Resource.Id.txtProgressPercent);
 
-        _tileAddCompact = FindViewById<LinearLayout>(Resource.Id.tileAddCompact);
-        _badgeCompact = FindViewById<ExpressiveShapeView>(Resource.Id.badgeCompact);
-        _iconCompact = FindViewById<ImageView>(Resource.Id.iconCompact);
-        _txtTileCompact = FindViewById<TextView>(Resource.Id.txtTileCompact);
-        _txtTileCompactSub = FindViewById<TextView>(Resource.Id.txtTileCompactSub);
+        _tileAddCookie = FindViewById<LinearLayout>(Resource.Id.tileAddCookie);
+        _badgeCookie = FindViewById<ExpressiveShapeView>(Resource.Id.badgeCookie);
+        _iconCookie = FindViewById<ImageView>(Resource.Id.iconCookie);
+        _txtTileCookie = FindViewById<TextView>(Resource.Id.txtTileCookie);
+        _txtTileCookieSub = FindViewById<TextView>(Resource.Id.txtTileCookieSub);
 
         _tileAddWide = FindViewById<LinearLayout>(Resource.Id.tileAddWide);
         _badgeWide = FindViewById<ExpressiveShapeView>(Resource.Id.badgeWide);
         _iconWide = FindViewById<ImageView>(Resource.Id.iconWide);
         _txtTileWide = FindViewById<TextView>(Resource.Id.txtTileWide);
         _txtTileWideSub = FindViewById<TextView>(Resource.Id.txtTileWideSub);
+
+        _tileAddStrip = FindViewById<LinearLayout>(Resource.Id.tileAddStrip);
+        _badgeStrip = FindViewById<ExpressiveShapeView>(Resource.Id.badgeStrip);
+        _iconStrip = FindViewById<ImageView>(Resource.Id.iconStrip);
+        _txtTileStrip = FindViewById<TextView>(Resource.Id.txtTileStrip);
+        _txtTileStripSub = FindViewById<TextView>(Resource.Id.txtTileStripSub);
+
+        _tileAddMini = FindViewById<LinearLayout>(Resource.Id.tileAddMini);
+        _badgeMini = FindViewById<ExpressiveShapeView>(Resource.Id.badgeMini);
+        _iconMini = FindViewById<ImageView>(Resource.Id.iconMini);
+        _txtTileMini = FindViewById<TextView>(Resource.Id.txtTileMini);
+        _txtTileMiniSub = FindViewById<TextView>(Resource.Id.txtTileMiniSub);
 
         _cardToggles = FindViewById<LinearLayout>(Resource.Id.cardToggles);
         _badgeSnowToggle = FindViewById<ExpressiveShapeView>(Resource.Id.badgeSnowToggle);
@@ -239,13 +263,21 @@ public class MainActivity : Activity
         if (_btnModeLight != null) _btnModeLight.Click += (_, _) => SelectDarkMode(false);
         if (_btnModeDark != null) _btnModeDark.Click += (_, _) => SelectDarkMode(true);
 
-        if (_tileAddCompact != null)
+        if (_tileAddCookie != null)
         {
-            _tileAddCompact.Click += (_, _) => PinWidget(typeof(NewYearWidgetCompactProvider), "компактный виджет 2×2");
+            _tileAddCookie.Click += (_, _) => PinWidget(typeof(NewYearWidgetCookieProvider), "Звёздочка 2×2");
         }
         if (_tileAddWide != null)
         {
-            _tileAddWide.Click += (_, _) => PinWidget(typeof(NewYearWidgetWideProvider), "широкий виджет 4×2");
+            _tileAddWide.Click += (_, _) => PinWidget(typeof(NewYearWidgetWideProvider), "Полный 4×2");
+        }
+        if (_tileAddStrip != null)
+        {
+            _tileAddStrip.Click += (_, _) => PinWidget(typeof(NewYearWidgetStripProvider), "Лента 4×1");
+        }
+        if (_tileAddMini != null)
+        {
+            _tileAddMini.Click += (_, _) => PinWidget(typeof(NewYearWidgetMiniProvider), "Мини 2×1");
         }
 
         if (_toggleWidgetSnow != null)
@@ -323,18 +355,30 @@ public class MainActivity : Activity
         _txtProgressPercent?.SetTextColor(theme.Accent);
         _wavyProgress?.SetColors(theme.Accent, theme.Track);
 
-        // 2-column widget pin tiles
-        if (_tileAddCompact != null) _tileAddCompact.Background = MakeRounded(theme.SurfaceCard, 24f, theme.Stroke);
-        _badgeCompact?.Configure(ExpressiveShapeMode.Cookie10, theme.Primary, rotationSpeedDeg: 0f);
-        _iconCompact?.SetColorFilter(theme.OnPrimary);
-        _txtTileCompact?.SetTextColor(theme.TextPrimary);
-        _txtTileCompactSub?.SetTextColor(theme.TextSecondary);
+        // 2x2 widget pin tiles
+        if (_tileAddCookie != null) _tileAddCookie.Background = MakeRounded(theme.SurfaceCard, 24f, theme.Stroke);
+        _badgeCookie?.Configure(ExpressiveShapeMode.Cookie10, theme.Primary, rotationSpeedDeg: 0f);
+        _iconCookie?.SetColorFilter(theme.OnPrimary);
+        _txtTileCookie?.SetTextColor(theme.TextPrimary);
+        _txtTileCookieSub?.SetTextColor(theme.TextSecondary);
 
         if (_tileAddWide != null) _tileAddWide.Background = MakeRounded(theme.SurfaceCard, 24f, theme.Stroke);
         _badgeWide?.Configure(ExpressiveShapeMode.Diamond, theme.Accent, rotationSpeedDeg: 0f, staticRotationDeg: 14f);
         _iconWide?.SetColorFilter(Color.White);
         _txtTileWide?.SetTextColor(theme.TextPrimary);
         _txtTileWideSub?.SetTextColor(theme.TextSecondary);
+
+        if (_tileAddStrip != null) _tileAddStrip.Background = MakeRounded(theme.SurfaceCard, 24f, theme.Stroke);
+        _badgeStrip?.Configure(ExpressiveShapeMode.Diamond, theme.Primary, rotationSpeedDeg: 0f, staticRotationDeg: -12f);
+        _iconStrip?.SetColorFilter(theme.OnPrimary);
+        _txtTileStrip?.SetTextColor(theme.TextPrimary);
+        _txtTileStripSub?.SetTextColor(theme.TextSecondary);
+
+        if (_tileAddMini != null) _tileAddMini.Background = MakeRounded(theme.SurfaceCard, 24f, theme.Stroke);
+        _badgeMini?.Configure(ExpressiveShapeMode.Cookie10, theme.Accent, rotationSpeedDeg: 0f);
+        _iconMini?.SetColorFilter(Color.White);
+        _txtTileMini?.SetTextColor(theme.TextPrimary);
+        _txtTileMiniSub?.SetTextColor(theme.TextSecondary);
 
         // Toggle card
         if (_cardToggles != null) _cardToggles.Background = MakeRounded(theme.SurfaceCard, 24f, theme.Stroke);
@@ -410,7 +454,7 @@ public class MainActivity : Activity
         gd.SetCornerRadius(radiusDp * _density);
         if (stroke.HasValue)
         {
-         gd.SetStroke((int)Math.Max(1f, _density), Android.Content.Res.ColorStateList.ValueOf(stroke.Value));
+            gd.SetStroke((int)Math.Max(1f, _density), Android.Content.Res.ColorStateList.ValueOf(stroke.Value));
         }
         return gd;
     }

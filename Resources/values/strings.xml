@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">Новый год</string>
-  <string name="widget_compact_name">До Нового года (2×2)</string>
-  <string name="widget_wide_name">Новогодний отсчёт и год (4×2)</string>
-  <string name="widget_compact_desc">Компактный Expressive-виджет с числом дней до Нового года</string>
-  <string name="widget_wide_desc">Широкий Expressive-виджет с днями, часами, минутами и прогрессом года</string>
+  <string name="widget_cookie_name">Счётчик-звёздочка (2×2)</string>
+  <string name="widget_wide_name">Expressive Полный (4×2)</string>
+  <string name="widget_strip_name">Expressive Лента (4×1)</string>
+  <string name="widget_mini_name">Мини-пилюля (2×1)</string>
+  <string name="widget_cookie_desc">Число дней внутри фестонной звёздочки с пилюлей и прогрессом</string>
+  <string name="widget_wide_desc">Дни, часы и минуты с пилюлями, волнистым прогрессом года и фразой</string>
+  <string name="widget_strip_desc">Горизонтальная лента с пилюлями времени и волнистым прогрессом</string>
+  <string name="widget_mini_desc">Компактная мини-пилюля с числом дней и процентом года</string>
 </resources>

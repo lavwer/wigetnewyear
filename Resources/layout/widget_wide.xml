@@ -1,31 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/widgetWideRoot"
+    android:id="@+id/wWideRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_widget_t0_dark">
 
-  <!-- RemoteViews-safe falling snow overlay -->
-  <ProgressBar
-      android:id="@+id/widgetWideSnowAnim"
+  <!-- Optional static winter decor bitmap (zero animation, zero battery drain) -->
+  <ImageView
+      android:id="@+id/wWideDecor"
       android:layout_width="match_parent"
       android:layout_height="match_parent"
-      android:indeterminate="true"
-      android:indeterminateOnly="true"
-      android:indeterminateDrawable="@drawable/anim_widget_snow"
-      android:alpha="0.85" />
+      android:contentDescription="Декор"
+      android:scaleType="fitXY"
+      android:visibility="gone" />
 
   <LinearLayout
       android:layout_width="match_parent"
       android:layout_height="match_parent"
       android:gravity="center_vertical"
       android:orientation="vertical"
-      android:paddingLeft="16dp"
-      android:paddingRight="16dp"
-      android:paddingTop="12dp"
-      android:paddingBottom="12dp">
+      android:paddingLeft="15dp"
+      android:paddingRight="15dp"
+      android:paddingTop="11dp"
+      android:paddingBottom="11dp">
 
-    <!-- Header: cookie badge + title + refresh diamond -->
+    <!-- Header: cookie icon badge + title + diamond refresh -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -33,20 +32,20 @@
         android:orientation="horizontal">
 
       <FrameLayout
-          android:layout_width="36dp"
-          android:layout_height="36dp">
+          android:layout_width="34dp"
+          android:layout_height="34dp">
 
         <ImageView
-            android:id="@+id/widgetWideBadgeBg"
+            android:id="@+id/wWideBadgeBg"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:contentDescription="Бейдж"
             android:src="@drawable/bg_widget_cookie" />
 
         <ImageView
-            android:id="@+id/widgetWideIcon"
-            android:layout_width="18dp"
-            android:layout_height="18dp"
+            android:id="@+id/wWideIcon"
+            android:layout_width="17dp"
+            android:layout_height="17dp"
             android:layout_gravity="center"
             android:contentDescription="Ёлочка"
             android:src="@drawable/ic_tree" />
@@ -60,7 +59,7 @@
           android:orientation="vertical">
 
         <TextView
-            android:id="@+id/widgetWideTitle"
+            android:id="@+id/wWideTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:ellipsize="end"
@@ -71,51 +70,42 @@
             android:textStyle="bold" />
 
         <TextView
-            android:id="@+id/widgetWidePercent"
+            android:id="@+id/wWidePercent"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:singleLine="true"
-            android:text="Прогресс года: 0%"
+            android:text="99.1% года прошло"
             android:textColor="@color/default_subtext"
             android:textSize="10sp" />
       </LinearLayout>
 
-      <ImageView
-          android:id="@+id/widgetWideSnow"
-          android:layout_width="16dp"
-          android:layout_height="16dp"
-          android:layout_marginEnd="6dp"
-          android:alpha="0.85"
-          android:contentDescription="Снежинка"
-          android:src="@drawable/ic_snowflake" />
-
       <FrameLayout
-          android:id="@+id/widgetWideRefreshWrap"
-          android:layout_width="32dp"
-          android:layout_height="32dp">
+          android:id="@+id/wWideRefreshWrap"
+          android:layout_width="30dp"
+          android:layout_height="30dp">
 
         <ImageView
-            android:id="@+id/widgetWideRefreshBg"
+            android:id="@+id/wWideRefreshBg"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:contentDescription="Обновить фон"
+            android:contentDescription="Фон"
             android:src="@drawable/bg_widget_diamond" />
 
         <ImageView
-            android:id="@+id/widgetWideRefresh"
-            android:layout_width="15dp"
-            android:layout_height="15dp"
+            android:id="@+id/wWideRefresh"
+            android:layout_width="14dp"
+            android:layout_height="14dp"
             android:layout_gravity="center"
             android:contentDescription="Обновить"
             android:src="@drawable/ic_refresh" />
       </FrameLayout>
     </LinearLayout>
 
-    <!-- Countdown digits -->
+    <!-- 3 Countdown Columns with a Pill under EVERY number -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="7dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
@@ -127,22 +117,29 @@
           android:orientation="vertical">
 
         <TextView
-            android:id="@+id/widgetWideDays"
+            android:id="@+id/wWideDays"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:includeFontPadding="false"
-            android:text="0"
+            android:text="3"
             android:textColor="@color/default_text"
-            android:textSize="24sp"
+            android:textSize="25sp"
             android:textStyle="bold" />
 
         <TextView
-            android:id="@+id/widgetWideDaysLabel"
+            android:id="@+id/wWideDaysPill"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:background="@drawable/bg_wpill_t0_dark"
+            android:paddingLeft="11dp"
+            android:paddingRight="11dp"
+            android:paddingTop="2dp"
+            android:paddingBottom="2dp"
             android:text="дней"
-            android:textColor="@color/default_subtext"
-            android:textSize="10sp" />
+            android:textColor="@color/default_accent"
+            android:textSize="9sp"
+            android:textStyle="bold" />
       </LinearLayout>
 
       <LinearLayout
@@ -153,22 +150,29 @@
           android:orientation="vertical">
 
         <TextView
-            android:id="@+id/widgetWideHours"
+            android:id="@+id/wWideHours"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:includeFontPadding="false"
-            android:text="00"
+            android:text="05"
             android:textColor="@color/default_text"
-            android:textSize="24sp"
+            android:textSize="25sp"
             android:textStyle="bold" />
 
         <TextView
-            android:id="@+id/widgetWideHoursLabel"
+            android:id="@+id/wWideHoursPill"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:background="@drawable/bg_wpill_t0_dark"
+            android:paddingLeft="11dp"
+            android:paddingRight="11dp"
+            android:paddingTop="2dp"
+            android:paddingBottom="2dp"
             android:text="часов"
-            android:textColor="@color/default_subtext"
-            android:textSize="10sp" />
+            android:textColor="@color/default_accent"
+            android:textSize="9sp"
+            android:textStyle="bold" />
       </LinearLayout>
 
       <LinearLayout
@@ -179,59 +183,64 @@
           android:orientation="vertical">
 
         <TextView
-            android:id="@+id/widgetWideMinutes"
+            android:id="@+id/wWideMinutes"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:includeFontPadding="false"
-            android:text="00"
+            android:text="14"
             android:textColor="@color/default_text"
-            android:textSize="24sp"
+            android:textSize="25sp"
             android:textStyle="bold" />
 
         <TextView
-            android:id="@+id/widgetWideMinutesLabel"
+            android:id="@+id/wWideMinutesPill"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:background="@drawable/bg_wpill_t0_dark"
+            android:paddingLeft="11dp"
+            android:paddingRight="11dp"
+            android:paddingTop="2dp"
+            android:paddingBottom="2dp"
             android:text="минут"
-            android:textColor="@color/default_subtext"
-            android:textSize="10sp" />
+            android:textColor="@color/default_accent"
+            android:textSize="9sp"
+            android:textStyle="bold" />
       </LinearLayout>
     </LinearLayout>
 
-    <!-- Thick rounded progress bar -->
-    <ProgressBar
-        android:id="@+id/widgetWideProgress"
-        style="?android:attr/progressBarStyleHorizontal"
+    <!-- REAL Wavy Expressive Progress Bar (rendered via WidgetArtRenderer Bitmap) -->
+    <ImageView
+        android:id="@+id/wWideWavyProgress"
         android:layout_width="match_parent"
-        android:layout_height="12dp"
-        android:layout_marginTop="8dp"
-        android:max="1000"
-        android:progress="0"
-        android:progressDrawable="@drawable/bg_progress_widget" />
+        android:layout_height="20dp"
+        android:layout_marginTop="6dp"
+        android:contentDescription="Волнистый прогресс года"
+        android:scaleType="fitXY" />
 
-    <!-- Bottom tip pill with sparkle icon -->
+    <!-- Bottom cozy tip pill with sparkle icon -->
     <LinearLayout
-        android:id="@+id/widgetWideTipCard"
+        android:id="@+id/wWideTipCard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="6dp"
         android:background="@drawable/bg_wpill_t0_dark"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingLeft="10dp"
         android:paddingRight="10dp"
-        android:paddingTop="5dp"
-        android:paddingBottom="5dp">
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp">
 
       <ImageView
-          android:id="@+id/widgetWideTipIcon"
-          android:layout_width="14dp"
-          android:layout_height="14dp"
+          android:id="@+id/wWideTipIcon"
+          android:layout_width="13dp"
+          android:layout_height="13dp"
           android:contentDescription="Искра"
           android:src="@drawable/ic_sparkles" />
 
       <TextView
-          android:id="@+id/widgetWideSubtitle"
+          android:id="@+id/wWideSubtitle"
           android:layout_width="0dp"
           android:layout_height="wrap_content"
           android:layout_weight="1"

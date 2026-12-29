@@ -27,7 +27,7 @@ internal static class ThemeHelper
     public const string PrefsName = "ny_expressive_v3_prefs";
     public const string KeyTone = "tone_index";
     public const string KeyDarkMode = "is_dark_mode";
-    public const string KeyWidgetSnow = "widget_snow";
+    public const string KeyWidgetSnow = "widget_decor_static";
     public const string KeyShowPhrase = "show_phrase";
 
     public const int ToneCount = 5;
@@ -83,7 +83,7 @@ internal static class ThemeHelper
     public static bool GetWidgetSnow(Context context)
     {
         var prefs = context.GetSharedPreferences(PrefsName, FileCreationMode.Private);
-        return prefs?.GetBoolean(KeyWidgetSnow, true) ?? true;
+        return prefs?.GetBoolean(KeyWidgetSnow, false) ?? false;
     }
 
     public static void SetWidgetSnow(Context context, bool enabled)
