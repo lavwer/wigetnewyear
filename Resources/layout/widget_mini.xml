@@ -18,12 +18,12 @@
       android:layout_height="match_parent"
       android:gravity="center_vertical"
       android:orientation="horizontal"
-      android:paddingLeft="12dp"
-      android:paddingRight="12dp">
+      android:paddingLeft="10dp"
+      android:paddingRight="10dp">
 
     <FrameLayout
-        android:layout_width="38dp"
-        android:layout_height="38dp">
+        android:layout_width="34dp"
+        android:layout_height="34dp">
 
       <ImageView
           android:id="@+id/wMiniBadgeBg"
@@ -34,8 +34,8 @@
 
       <ImageView
           android:id="@+id/wMiniIcon"
-          android:layout_width="18dp"
-          android:layout_height="18dp"
+          android:layout_width="16dp"
+          android:layout_height="16dp"
           android:layout_gravity="center"
           android:contentDescription="Ёлочка"
           android:src="@drawable/ic_tree" />
@@ -45,31 +45,34 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
+        android:layout_marginStart="6dp"
+        android:layout_marginEnd="6dp"
         android:gravity="center"
         android:orientation="vertical">
 
       <TextView
           android:id="@+id/wMiniDays"
-          android:layout_width="wrap_content"
+          android:layout_width="match_parent"
           android:layout_height="wrap_content"
+          android:background="@drawable/bg_wpill_t0_dark"
+          android:gravity="center"
           android:includeFontPadding="false"
+          android:paddingLeft="8dp"
+          android:paddingRight="8dp"
+          android:paddingTop="3dp"
+          android:paddingBottom="6dp"
           android:text="3"
           android:textColor="@color/default_text"
-          android:textSize="26sp"
+          android:textSize="20sp"
           android:textStyle="bold" />
 
       <TextView
-          android:id="@+id/wMiniLabelPill"
+          android:id="@+id/wMiniLabel"
           android:layout_width="wrap_content"
           android:layout_height="wrap_content"
-          android:background="@drawable/bg_wpill_t0_dark"
-          android:paddingLeft="8dp"
-          android:paddingRight="8dp"
-          android:paddingTop="1dp"
-          android:paddingBottom="1dp"
           android:text="до 2027"
           android:textColor="@color/default_accent"
-          android:textSize="9sp"
+          android:textSize="8sp"
           android:textStyle="bold" />
     </LinearLayout>
 
@@ -80,8 +83,8 @@
         android:background="@drawable/bg_wpill_t0_dark"
         android:paddingLeft="8dp"
         android:paddingRight="8dp"
-        android:paddingTop="4dp"
-        android:paddingBottom="4dp"
+        android:paddingTop="3dp"
+        android:paddingBottom="6dp"
         android:text="99%"
         android:textColor="@color/default_accent"
         android:textSize="11sp"

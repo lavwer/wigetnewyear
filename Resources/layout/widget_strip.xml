@@ -18,9 +18,9 @@
       android:layout_height="match_parent"
       android:gravity="center_vertical"
       android:orientation="vertical"
-      android:paddingLeft="14dp"
-      android:paddingRight="14dp"
-      android:paddingTop="8dp"
+      android:paddingLeft="12dp"
+      android:paddingRight="12dp"
+      android:paddingTop="7dp"
       android:paddingBottom="6dp">
 
     <LinearLayout
@@ -31,8 +31,8 @@
         android:orientation="horizontal">
 
       <FrameLayout
-          android:layout_width="34dp"
-          android:layout_height="34dp">
+          android:layout_width="32dp"
+          android:layout_height="32dp">
 
         <ImageView
             android:id="@+id/wStripBadgeBg"
@@ -43,129 +43,88 @@
 
         <ImageView
             android:id="@+id/wStripIcon"
-            android:layout_width="16dp"
-            android:layout_height="16dp"
+            android:layout_width="15dp"
+            android:layout_height="15dp"
             android:layout_gravity="center"
             android:contentDescription="Ёлочка"
             android:src="@drawable/ic_tree" />
       </FrameLayout>
 
+      <!-- Days shadow pill -->
       <LinearLayout
           android:layout_width="0dp"
           android:layout_height="wrap_content"
-          android:layout_weight="1"
+          android:layout_weight="0.85"
+          android:layout_marginStart="6dp"
           android:gravity="center"
           android:orientation="vertical">
 
         <TextView
             android:id="@+id/wStripDays"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@drawable/bg_wpill_t0_dark"
+            android:gravity="center"
             android:includeFontPadding="false"
+            android:paddingLeft="6dp"
+            android:paddingRight="6dp"
+            android:paddingTop="3dp"
+            android:paddingBottom="6dp"
             android:text="3"
             android:textColor="@color/default_text"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/wStripDaysPill"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_wpill_t0_dark"
-            android:paddingLeft="8dp"
-            android:paddingRight="8dp"
-            android:paddingTop="1dp"
-            android:paddingBottom="1dp"
-            android:text="дн"
-            android:textColor="@color/default_accent"
-            android:textSize="8sp"
+            android:textSize="15sp"
             android:textStyle="bold" />
       </LinearLayout>
 
+      <!-- Live native Chronometer shadow pill -->
       <LinearLayout
           android:layout_width="0dp"
           android:layout_height="wrap_content"
-          android:layout_weight="1"
+          android:layout_weight="1.8"
+          android:layout_marginStart="5dp"
+          android:layout_marginEnd="5dp"
           android:gravity="center"
           android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/wStripHours"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:includeFontPadding="false"
-            android:text="05"
-            android:textColor="@color/default_text"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/wStripHoursPill"
-            android:layout_width="wrap_content"
+        <Chronometer
+            android:id="@+id/wStripChrono"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@drawable/bg_wpill_t0_dark"
-            android:paddingLeft="8dp"
-            android:paddingRight="8dp"
-            android:paddingTop="1dp"
-            android:paddingBottom="1dp"
-            android:text="ч"
-            android:textColor="@color/default_accent"
-            android:textSize="8sp"
+            android:countDown="true"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:paddingLeft="6dp"
+            android:paddingRight="6dp"
+            android:paddingTop="3dp"
+            android:paddingBottom="6dp"
+            android:singleLine="true"
+            android:textColor="@color/default_text"
+            android:textSize="14sp"
             android:textStyle="bold" />
       </LinearLayout>
 
-      <LinearLayout
-          android:layout_width="0dp"
-          android:layout_height="wrap_content"
-          android:layout_weight="1"
-          android:gravity="center"
-          android:orientation="vertical">
-
-        <TextView
-            android:id="@+id/wStripMinutes"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:includeFontPadding="false"
-            android:text="14"
-            android:textColor="@color/default_text"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/wStripMinutesPill"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_wpill_t0_dark"
-            android:paddingLeft="8dp"
-            android:paddingRight="8dp"
-            android:paddingTop="1dp"
-            android:paddingBottom="1dp"
-            android:text="м"
-            android:textColor="@color/default_accent"
-            android:textSize="8sp"
-            android:textStyle="bold" />
-      </LinearLayout>
-
+      <!-- Percent shadow pill -->
       <TextView
           android:id="@+id/wStripPercentPill"
           android:layout_width="wrap_content"
           android:layout_height="wrap_content"
           android:background="@drawable/bg_wpill_t0_dark"
-          android:paddingLeft="10dp"
-          android:paddingRight="10dp"
-          android:paddingTop="5dp"
-          android:paddingBottom="5dp"
+          android:paddingLeft="9dp"
+          android:paddingRight="9dp"
+          android:paddingTop="3dp"
+          android:paddingBottom="6dp"
           android:text="99.1%"
           android:textColor="@color/default_accent"
-          android:textSize="12sp"
+          android:textSize="11sp"
           android:textStyle="bold" />
     </LinearLayout>
 
     <ImageView
         android:id="@+id/wStripWavyProgress"
         android:layout_width="match_parent"
-        android:layout_height="12dp"
-        android:layout_marginTop="4dp"
+        android:layout_height="14dp"
+        android:layout_marginTop="3dp"
         android:contentDescription="Волнистый прогресс"
         android:scaleType="fitXY" />
   </LinearLayout>

@@ -1,5 +1,6 @@
 using Android.Content;
 using Android.Graphics;
+using Android.OS;
 using Android.Runtime;
 using Android.Util;
 using Android.Views;
@@ -17,6 +18,7 @@ public sealed class ExpressiveToggleView : View
     private float _density = 1f;
     private float _animPos = 1f;
     private bool _isChecked = true;
+    private long _lastAnimMs;
 
     private Color _onTrack = Color.Rgb(0xE0, 0x4A, 0x62);
     private Color _offTrack = Color.Rgb(0x36, 0x1F, 0x26);
@@ -31,6 +33,7 @@ public sealed class ExpressiveToggleView : View
         {
             if (_isChecked == value) return;
             _isChecked = value;
+            _lastAnimMs = 0;
             PostInvalidateOnAnimation();
         }
     }
@@ -77,7 +80,12 @@ public sealed class ExpressiveToggleView : View
     {
         base.PerformClick();
         _isChecked = !_isChecked;
+        _lastAnimMs = 0;
         CheckedChanged?.Invoke(this, _isChecked);
+        Animate()?.ScaleX(0.92f)?.ScaleY(0.92f)?.SetDuration(70)?.WithEndAction(new Java.Lang.Runnable(() =>
+        {
+            Animate()?.ScaleX(1f)?.ScaleY(1f)?.SetDuration(120)?.Start();
+        }))?.Start();
         PostInvalidateOnAnimation();
         return true;
     }
@@ -89,16 +97,22 @@ public sealed class ExpressiveToggleView : View
         float h = Height;
         if (w <= 0 || h <= 0) return;
 
+        long now = SystemClock.UptimeMillis();
+        float dt = _lastAnimMs == 0 ? 0.016f : Math.Clamp((now - _lastAnimMs) / 1000f, 0.004f, 0.05f);
+        _lastAnimMs = now;
+
         float target = _isChecked ? 1f : 0f;
         float diff = target - _animPos;
-        if (Math.Abs(diff) > 0.01f)
+        if (Math.Abs(diff) > 0.008f)
         {
-            _animPos += diff * 0.24f;
+            float speed = Math.Clamp(dt * 14f, 0.12f, 0.45f);
+            _animPos += diff * speed;
             PostInvalidateOnAnimation();
         }
         else
         {
             _animPos = target;
+            _lastAnimMs = 0;
         }
 
         float pad = 2f * _density;

@@ -19,12 +19,12 @@
       android:layout_height="match_parent"
       android:gravity="center_vertical"
       android:orientation="vertical"
-      android:paddingLeft="15dp"
-      android:paddingRight="15dp"
-      android:paddingTop="11dp"
-      android:paddingBottom="11dp">
+      android:paddingLeft="14dp"
+      android:paddingRight="14dp"
+      android:paddingTop="10dp"
+      android:paddingBottom="10dp">
 
-    <!-- Header: cookie icon badge + title + diamond refresh -->
+    <!-- Header: cookie icon badge + title + ticking Chronometer pill + diamond refresh -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -55,7 +55,7 @@
           android:layout_width="0dp"
           android:layout_height="wrap_content"
           android:layout_weight="1"
-          android:layout_marginStart="10dp"
+          android:layout_marginStart="9dp"
           android:orientation="vertical">
 
         <TextView
@@ -101,120 +101,95 @@
       </FrameLayout>
     </LinearLayout>
 
-    <!-- 3 Countdown Columns with a Pill under EVERY number -->
+    <!-- 3 Countdown Columns: soft tonal-shadow PILL directly behind each number + live Chronometer -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="7dp"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="6dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
+      <!-- Days column -->
       <LinearLayout
           android:layout_width="0dp"
           android:layout_height="wrap_content"
           android:layout_weight="1"
+          android:layout_marginEnd="4dp"
           android:gravity="center"
           android:orientation="vertical">
 
         <TextView
-            android:id="@+id/wWideDays"
-            android:layout_width="wrap_content"
+            android:id="@+id/wWideDaysPillBg"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@drawable/bg_wpill_t0_dark"
+            android:gravity="center"
             android:includeFontPadding="false"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp"
+            android:paddingTop="5dp"
+            android:paddingBottom="8dp"
             android:text="3"
             android:textColor="@color/default_text"
-            android:textSize="25sp"
+            android:textSize="22sp"
             android:textStyle="bold" />
 
         <TextView
-            android:id="@+id/wWideDaysPill"
+            android:id="@+id/wWideDaysLabel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:background="@drawable/bg_wpill_t0_dark"
-            android:paddingLeft="11dp"
-            android:paddingRight="11dp"
-            android:paddingTop="2dp"
-            android:paddingBottom="2dp"
+            android:layout_marginTop="1dp"
             android:text="дней"
             android:textColor="@color/default_accent"
             android:textSize="9sp"
             android:textStyle="bold" />
       </LinearLayout>
 
+      <!-- Live native Chronometer column (ticks every second with ZERO battery drain!) -->
       <LinearLayout
           android:layout_width="0dp"
           android:layout_height="wrap_content"
-          android:layout_weight="1"
+          android:layout_weight="2.1"
+          android:layout_marginStart="4dp"
           android:gravity="center"
           android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/wWideHours"
-            android:layout_width="wrap_content"
+        <Chronometer
+            android:id="@+id/wWideChrono"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:includeFontPadding="false"
-            android:text="05"
-            android:textColor="@color/default_text"
-            android:textSize="25sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/wWideHoursPill"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
             android:background="@drawable/bg_wpill_t0_dark"
-            android:paddingLeft="11dp"
-            android:paddingRight="11dp"
-            android:paddingTop="2dp"
-            android:paddingBottom="2dp"
-            android:text="часов"
-            android:textColor="@color/default_accent"
-            android:textSize="9sp"
-            android:textStyle="bold" />
-      </LinearLayout>
-
-      <LinearLayout
-          android:layout_width="0dp"
-          android:layout_height="wrap_content"
-          android:layout_weight="1"
-          android:gravity="center"
-          android:orientation="vertical">
-
-        <TextView
-            android:id="@+id/wWideMinutes"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:countDown="true"
+            android:gravity="center"
             android:includeFontPadding="false"
-            android:text="14"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:paddingTop="5dp"
+            android:paddingBottom="8dp"
+            android:singleLine="true"
             android:textColor="@color/default_text"
-            android:textSize="25sp"
+            android:textSize="21sp"
             android:textStyle="bold" />
 
         <TextView
-            android:id="@+id/wWideMinutesPill"
+            android:id="@+id/wWideChronoLabel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:background="@drawable/bg_wpill_t0_dark"
-            android:paddingLeft="11dp"
-            android:paddingRight="11dp"
-            android:paddingTop="2dp"
-            android:paddingBottom="2dp"
-            android:text="минут"
+            android:layout_marginTop="1dp"
+            android:text="часы : минуты : секунды"
             android:textColor="@color/default_accent"
             android:textSize="9sp"
             android:textStyle="bold" />
       </LinearLayout>
     </LinearLayout>
 
-    <!-- REAL Wavy Expressive Progress Bar (rendered via WidgetArtRenderer Bitmap) -->
+    <!-- REAL Wavy Expressive Progress Bar (dynamically redrawn on resize) -->
     <ImageView
         android:id="@+id/wWideWavyProgress"
         android:layout_width="match_parent"
-        android:layout_height="20dp"
-        android:layout_marginTop="6dp"
+        android:layout_height="22dp"
+        android:layout_marginTop="5dp"
         android:contentDescription="Волнистый прогресс года"
         android:scaleType="fitXY" />
 
@@ -223,14 +198,14 @@
         android:id="@+id/wWideTipCard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="5dp"
         android:background="@drawable/bg_wpill_t0_dark"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingLeft="10dp"
         android:paddingRight="10dp"
         android:paddingTop="4dp"
-        android:paddingBottom="4dp">
+        android:paddingBottom="7dp">
 
       <ImageView
           android:id="@+id/wWideTipIcon"

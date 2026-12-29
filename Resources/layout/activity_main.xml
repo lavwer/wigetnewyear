@@ -136,19 +136,136 @@
         </LinearLayout>
       </FrameLayout>
 
-      <!-- Live clock pill (ЧЧ : ММ : СС) -->
-      <TextView
-          android:id="@+id/txtLiveClock"
-          android:layout_width="wrap_content"
-          android:layout_height="38dp"
-          android:layout_gravity="center_horizontal"
-          android:layout_marginTop="8dp"
+      <!-- Live 4-pill countdown (Дни : Часы : Минуты : Секунды) with soft tonal-shadow capsules -->
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="10dp"
           android:gravity="center"
-          android:paddingLeft="20dp"
-          android:paddingRight="20dp"
-          android:text="00 : 00 : 00"
-          android:textSize="17sp"
-          android:textStyle="bold" />
+          android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            android:gravity="center"
+            android:orientation="vertical">
+
+          <TextView
+              android:id="@+id/txtPillDays"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:gravity="center"
+              android:includeFontPadding="false"
+              android:paddingTop="8dp"
+              android:paddingBottom="11dp"
+              android:text="0"
+              android:textSize="22sp"
+              android:textStyle="bold" />
+
+          <TextView
+              android:id="@+id/txtPillDaysLbl"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_marginTop="2dp"
+              android:text="дней"
+              android:textSize="10sp"
+              android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginLeft="2dp"
+            android:layout_marginRight="2dp"
+            android:gravity="center"
+            android:orientation="vertical">
+
+          <TextView
+              android:id="@+id/txtPillHours"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:gravity="center"
+              android:includeFontPadding="false"
+              android:paddingTop="8dp"
+              android:paddingBottom="11dp"
+              android:text="00"
+              android:textSize="22sp"
+              android:textStyle="bold" />
+
+          <TextView
+              android:id="@+id/txtPillHoursLbl"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_marginTop="2dp"
+              android:text="часов"
+              android:textSize="10sp"
+              android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginLeft="2dp"
+            android:layout_marginRight="2dp"
+            android:gravity="center"
+            android:orientation="vertical">
+
+          <TextView
+              android:id="@+id/txtPillMinutes"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:gravity="center"
+              android:includeFontPadding="false"
+              android:paddingTop="8dp"
+              android:paddingBottom="11dp"
+              android:text="00"
+              android:textSize="22sp"
+              android:textStyle="bold" />
+
+          <TextView
+              android:id="@+id/txtPillMinutesLbl"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_marginTop="2dp"
+              android:text="минут"
+              android:textSize="10sp"
+              android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="4dp"
+            android:gravity="center"
+            android:orientation="vertical">
+
+          <TextView
+              android:id="@+id/txtPillSeconds"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:gravity="center"
+              android:includeFontPadding="false"
+              android:paddingTop="8dp"
+              android:paddingBottom="11dp"
+              android:text="00"
+              android:textSize="22sp"
+              android:textStyle="bold" />
+
+          <TextView
+              android:id="@+id/txtPillSecondsLbl"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_marginTop="2dp"
+              android:text="секунд"
+              android:textSize="10sp"
+              android:textStyle="bold" />
+        </LinearLayout>
+      </LinearLayout>
 
       <!-- Wavy Expressive year progress bar (like video 00:01-00:04) -->
       <LinearLayout

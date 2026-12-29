@@ -14,47 +14,59 @@
       android:scaleType="fitXY"
       android:visibility="gone" />
 
-  <FrameLayout
+  <LinearLayout
       android:layout_width="match_parent"
       android:layout_height="match_parent"
+      android:orientation="vertical"
       android:padding="10dp">
 
-    <!-- Top-left mini cookie badge -->
-    <FrameLayout
-        android:layout_width="28dp"
-        android:layout_height="28dp"
-        android:layout_gravity="top|start">
+    <!-- Top bar: mini cookie tree + sparkle -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+      <FrameLayout
+          android:layout_width="26dp"
+          android:layout_height="26dp">
+
+        <ImageView
+            android:id="@+id/wCookieMiniBadge"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="Бейдж"
+            android:src="@drawable/bg_widget_cookie" />
+
+        <ImageView
+            android:id="@+id/wCookieTree"
+            android:layout_width="13dp"
+            android:layout_height="13dp"
+            android:layout_gravity="center"
+            android:contentDescription="Ёлочка"
+            android:src="@drawable/ic_tree" />
+      </FrameLayout>
+
+      <TextView
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1" />
 
       <ImageView
-          android:id="@+id/wCookieMiniBadge"
-          android:layout_width="match_parent"
-          android:layout_height="match_parent"
-          android:contentDescription="Бейдж"
-          android:src="@drawable/bg_widget_cookie" />
+          android:id="@+id/wCookieSparkle"
+          android:layout_width="16dp"
+          android:layout_height="16dp"
+          android:contentDescription="Искра"
+          android:src="@drawable/ic_sparkles" />
+    </LinearLayout>
 
-      <ImageView
-          android:id="@+id/wCookieTree"
-          android:layout_width="14dp"
-          android:layout_height="14dp"
-          android:layout_gravity="center"
-          android:contentDescription="Ёлочка"
-          android:src="@drawable/ic_tree" />
-    </FrameLayout>
-
-    <ImageView
-        android:id="@+id/wCookieSparkle"
-        android:layout_width="16dp"
-        android:layout_height="16dp"
-        android:layout_gravity="top|end"
-        android:contentDescription="Искра"
-        android:src="@drawable/ic_sparkles" />
-
-    <!-- Center hero scalloped cookie with days + pill label -->
+    <!-- Center flexible hero scalloped cookie with tonal-shadow pill behind the number -->
     <FrameLayout
-        android:layout_width="106dp"
-        android:layout_height="106dp"
-        android:layout_gravity="center"
-        android:layout_marginBottom="8dp">
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="2dp"
+        android:layout_marginBottom="4dp">
 
       <ImageView
           android:id="@+id/wCookieHeroBg"
@@ -75,22 +87,23 @@
             android:id="@+id/wCookieDays"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:background="@drawable/bg_wpill_t0_dark"
+            android:gravity="center"
             android:includeFontPadding="false"
+            android:paddingLeft="14dp"
+            android:paddingRight="14dp"
+            android:paddingTop="3dp"
+            android:paddingBottom="6dp"
             android:text="3"
             android:textColor="@color/default_text"
-            android:textSize="38sp"
+            android:textSize="30sp"
             android:textStyle="bold" />
 
         <TextView
-            android:id="@+id/wCookieDaysPill"
+            android:id="@+id/wCookieDaysLabel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:background="@drawable/bg_wpill_t0_dark"
-            android:paddingLeft="9dp"
-            android:paddingRight="9dp"
-            android:paddingTop="2dp"
-            android:paddingBottom="2dp"
+            android:layout_marginTop="1dp"
             android:text="дня до 2027"
             android:textColor="@color/default_text"
             android:textSize="9sp"
@@ -103,15 +116,15 @@
         android:id="@+id/wCookieFooterPill"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="bottom|center_horizontal"
+        android:layout_gravity="center_horizontal"
         android:background="@drawable/bg_wpill_t0_dark"
-        android:paddingLeft="11dp"
-        android:paddingRight="11dp"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp"
         android:paddingTop="2dp"
-        android:paddingBottom="2dp"
+        android:paddingBottom="5dp"
         android:text="99.1% года"
         android:textColor="@color/default_accent"
         android:textSize="10sp"
         android:textStyle="bold" />
-  </FrameLayout>
+  </LinearLayout>
 </FrameLayout>

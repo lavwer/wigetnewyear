@@ -35,7 +35,14 @@ public class MainActivity : Activity
     private ImageView? _imgHeroIcon;
     private TextView? _txtHeroDays;
     private TextView? _txtHeroLabel;
-    private TextView? _txtLiveClock;
+    private TextView? _txtPillDays;
+    private TextView? _txtPillHours;
+    private TextView? _txtPillMinutes;
+    private TextView? _txtPillSeconds;
+    private TextView? _txtPillDaysLbl;
+    private TextView? _txtPillHoursLbl;
+    private TextView? _txtPillMinutesLbl;
+    private TextView? _txtPillSecondsLbl;
 
     private LinearLayout? _cardProgress;
     private TextView? _txtProgressTitle;
@@ -135,7 +142,14 @@ public class MainActivity : Activity
         _imgHeroIcon = FindViewById<ImageView>(Resource.Id.imgHeroIcon);
         _txtHeroDays = FindViewById<TextView>(Resource.Id.txtHeroDays);
         _txtHeroLabel = FindViewById<TextView>(Resource.Id.txtHeroLabel);
-        _txtLiveClock = FindViewById<TextView>(Resource.Id.txtLiveClock);
+        _txtPillDays = FindViewById<TextView>(Resource.Id.txtPillDays);
+        _txtPillHours = FindViewById<TextView>(Resource.Id.txtPillHours);
+        _txtPillMinutes = FindViewById<TextView>(Resource.Id.txtPillMinutes);
+        _txtPillSeconds = FindViewById<TextView>(Resource.Id.txtPillSeconds);
+        _txtPillDaysLbl = FindViewById<TextView>(Resource.Id.txtPillDaysLbl);
+        _txtPillHoursLbl = FindViewById<TextView>(Resource.Id.txtPillHoursLbl);
+        _txtPillMinutesLbl = FindViewById<TextView>(Resource.Id.txtPillMinutesLbl);
+        _txtPillSecondsLbl = FindViewById<TextView>(Resource.Id.txtPillSecondsLbl);
 
         _cardProgress = FindViewById<LinearLayout>(Resource.Id.cardProgress);
         _txtProgressTitle = FindViewById<TextView>(Resource.Id.txtProgressTitle);
@@ -252,7 +266,7 @@ public class MainActivity : Activity
             var slot = FindViewById<FrameLayout>(slotIds[i]);
             if (slot != null)
             {
-                slot.Click += (_, _) => SelectTone(idx, closeMenu: false);
+                slot.Click += (_, _) => { BounceView(slot); SelectTone(idx, closeMenu: false); };
             }
             if (_menuRows[i] != null)
             {
@@ -260,24 +274,24 @@ public class MainActivity : Activity
             }
         }
 
-        if (_btnModeLight != null) _btnModeLight.Click += (_, _) => SelectDarkMode(false);
-        if (_btnModeDark != null) _btnModeDark.Click += (_, _) => SelectDarkMode(true);
+        if (_btnModeLight != null) _btnModeLight.Click += (_, _) => { BounceView(_btnModeLight); SelectDarkMode(false); };
+        if (_btnModeDark != null) _btnModeDark.Click += (_, _) => { BounceView(_btnModeDark); SelectDarkMode(true); };
 
         if (_tileAddCookie != null)
         {
-            _tileAddCookie.Click += (_, _) => PinWidget(typeof(NewYearWidgetCookieProvider), "Звёздочка 2×2");
+            _tileAddCookie.Click += (_, _) => { BounceView(_tileAddCookie); PinWidget(typeof(NewYearWidgetCookieProvider), "Звёздочка 2×2"); };
         }
         if (_tileAddWide != null)
         {
-            _tileAddWide.Click += (_, _) => PinWidget(typeof(NewYearWidgetWideProvider), "Полный 4×2");
+            _tileAddWide.Click += (_, _) => { BounceView(_tileAddWide); PinWidget(typeof(NewYearWidgetWideProvider), "Полный 4×2"); };
         }
         if (_tileAddStrip != null)
         {
-            _tileAddStrip.Click += (_, _) => PinWidget(typeof(NewYearWidgetStripProvider), "Лента 4×1");
+            _tileAddStrip.Click += (_, _) => { BounceView(_tileAddStrip); PinWidget(typeof(NewYearWidgetStripProvider), "Лента 4×1"); };
         }
         if (_tileAddMini != null)
         {
-            _tileAddMini.Click += (_, _) => PinWidget(typeof(NewYearWidgetMiniProvider), "Мини 2×1");
+            _tileAddMini.Click += (_, _) => { BounceView(_tileAddMini); PinWidget(typeof(NewYearWidgetMiniProvider), "Мини 2×1"); };
         }
 
         if (_toggleWidgetSnow != null)
@@ -342,12 +356,32 @@ public class MainActivity : Activity
         _txtHeroDays?.SetTextColor(Color.White);
         _txtHeroLabel?.SetTextColor(Color.Argb(230, 255, 255, 255));
 
-        // Live clock pill
-        if (_txtLiveClock != null)
+        // Live 4-pill countdown (soft tonal-shadow capsules behind every number)
+        Color pillShadow = theme.IsDark ? Color.Argb(110, 0, 0, 0) : Color.Argb(44, 0, 0, 0);
+        if (_txtPillDays != null)
         {
-            _txtLiveClock.Background = MakeRounded(theme.SurfaceCard, 999f, theme.Stroke);
-            _txtLiveClock.SetTextColor(theme.TextPrimary);
+            _txtPillDays.Background = MakeShadowPill(theme.SurfaceCard, pillShadow, theme.Stroke);
+            _txtPillDays.SetTextColor(theme.TextPrimary);
         }
+        if (_txtPillHours != null)
+        {
+            _txtPillHours.Background = MakeShadowPill(theme.SurfaceCard, pillShadow, theme.Stroke);
+            _txtPillHours.SetTextColor(theme.TextPrimary);
+        }
+        if (_txtPillMinutes != null)
+        {
+            _txtPillMinutes.Background = MakeShadowPill(theme.SurfaceCard, pillShadow, theme.Stroke);
+            _txtPillMinutes.SetTextColor(theme.TextPrimary);
+        }
+        if (_txtPillSeconds != null)
+        {
+            _txtPillSeconds.Background = MakeShadowPill(theme.Primary, pillShadow, null);
+            _txtPillSeconds.SetTextColor(theme.OnPrimary);
+        }
+        _txtPillDaysLbl?.SetTextColor(theme.TextSecondary);
+        _txtPillHoursLbl?.SetTextColor(theme.TextSecondary);
+        _txtPillMinutesLbl?.SetTextColor(theme.TextSecondary);
+        _txtPillSecondsLbl?.SetTextColor(theme.Accent);
 
         // Progress card + wavy bar
         if (_cardProgress != null) _cardProgress.Background = MakeRounded(theme.SurfaceCard, 24f, theme.Stroke);
@@ -459,6 +493,31 @@ public class MainActivity : Activity
         return gd;
     }
 
+    private LayerDrawable MakeShadowPill(Color fill, Color shadow, Color? stroke)
+    {
+        var shadowShape = new GradientDrawable();
+        shadowShape.SetShape(ShapeType.Rectangle);
+        shadowShape.SetColor(shadow.ToArgb());
+        shadowShape.SetCornerRadius(999f * _density);
+
+        var fillShape = MakeRounded(fill, 999f, stroke);
+        var ld = new LayerDrawable([shadowShape, fillShape]);
+        int shift = (int)Math.Max(2f, 3f * _density);
+        ld.SetLayerInset(0, 0, shift, 0, 0);
+        ld.SetLayerInset(1, 0, 0, 0, shift);
+        return ld;
+    }
+
+    private static void BounceView(View? view)
+    {
+        if (view == null) return;
+        view.Animate()?.Cancel();
+        view.Animate()?.ScaleX(0.92f)?.ScaleY(0.92f)?.SetDuration(75)?.WithEndAction(new Java.Lang.Runnable(() =>
+        {
+            view.Animate()?.ScaleX(1f)?.ScaleY(1f)?.SetDuration(140)?.Start();
+        }))?.Start();
+    }
+
     protected override void OnResume()
     {
         base.OnResume();
@@ -468,6 +527,20 @@ public class MainActivity : Activity
             _handler?.RemoveCallbacks(_tickRunnable);
             _handler?.PostDelayed(_tickRunnable, 1000);
         }
+        StartVisualAnimations();
+    }
+
+    public override void OnWindowFocusChanged(bool hasFocus)
+    {
+        base.OnWindowFocusChanged(hasFocus);
+        if (hasFocus)
+        {
+            StartVisualAnimations();
+        }
+    }
+
+    private void StartVisualAnimations()
+    {
         _backdropView?.StartAnimation();
         _heroCookie?.StartRotation();
         _badgeTip?.StartRotation();
@@ -523,10 +596,14 @@ public class MainActivity : Activity
                 : $"{CountdownHelper.PluralDays(snapshot.Days)} до {snapshot.TargetYear}";
         }
 
-        if (_txtLiveClock != null)
-        {
-            _txtLiveClock.Text = $"{snapshot.Hours:00} : {snapshot.Minutes:00} : {snapshot.Seconds:00}";
-        }
+        if (_txtPillDays != null) _txtPillDays.Text = snapshot.IsNewYearDay ? "0" : snapshot.Days.ToString();
+        if (_txtPillHours != null) _txtPillHours.Text = snapshot.IsNewYearDay ? "00" : snapshot.Hours.ToString("00");
+        if (_txtPillMinutes != null) _txtPillMinutes.Text = snapshot.IsNewYearDay ? "00" : snapshot.Minutes.ToString("00");
+        if (_txtPillSeconds != null) _txtPillSeconds.Text = snapshot.IsNewYearDay ? "00" : snapshot.Seconds.ToString("00");
+        if (_txtPillDaysLbl != null) _txtPillDaysLbl.Text = CountdownHelper.PluralDays(snapshot.Days);
+        if (_txtPillHoursLbl != null) _txtPillHoursLbl.Text = CountdownHelper.PluralHours(snapshot.Hours);
+        if (_txtPillMinutesLbl != null) _txtPillMinutesLbl.Text = CountdownHelper.PluralMinutes(snapshot.Minutes);
+        if (_txtPillSecondsLbl != null) _txtPillSecondsLbl.Text = CountdownHelper.PluralSeconds(snapshot.Seconds);
 
         if (_txtProgressPercent != null)
         {

@@ -1,5 +1,6 @@
 using Android.Content;
 using Android.Graphics;
+using Android.OS;
 using Android.Runtime;
 using Android.Util;
 using Android.Views;
@@ -24,6 +25,8 @@ public sealed class ExpressiveShapeView : View
     private float _rotationSpeedDeg;
     private float _staticRotationDeg;
     private bool _running;
+    private bool _frameScheduled;
+    private Action? _frameTick;
     private int _width;
     private int _height;
 
@@ -35,6 +38,7 @@ public sealed class ExpressiveShapeView : View
     private void Init()
     {
         _paint.SetStyle(Paint.Style.Fill);
+        _frameTick = OnFrameTick;
     }
 
     public void Configure(ExpressiveShapeMode mode, Color fillColor, float rotationSpeedDeg = 0f, float staticRotationDeg = 0f)
@@ -45,6 +49,12 @@ public sealed class ExpressiveShapeView : View
         _staticRotationDeg = staticRotationDeg;
         RebuildPath();
         Invalidate();
+        if (_rotationSpeedDeg != 0f)
+        {
+            _running = true;
+            _frameScheduled = false;
+            ScheduleNextFrame();
+        }
     }
 
     public void SetFillColor(Color fillColor)
@@ -55,17 +65,55 @@ public sealed class ExpressiveShapeView : View
 
     public void StartRotation()
     {
-        if (_running) return;
         _running = true;
         if (_rotationSpeedDeg != 0f)
         {
-            PostInvalidateOnAnimation();
+            _frameScheduled = false;
+            ScheduleNextFrame();
         }
     }
 
     public void StopRotation()
     {
         _running = false;
+        _frameScheduled = false;
+        if (_frameTick != null) RemoveCallbacks(_frameTick);
+    }
+
+    private void ScheduleNextFrame()
+    {
+        if (!_running || _rotationSpeedDeg == 0f || _frameScheduled || !IsAttachedToWindow) return;
+        _frameScheduled = true;
+        PostInvalidateOnAnimation();
+        if (_frameTick != null)
+        {
+            PostDelayed(_frameTick, 20);
+        }
+    }
+
+    private void OnFrameTick()
+    {
+        _frameScheduled = false;
+        if (!_running || _rotationSpeedDeg == 0f || !IsAttachedToWindow) return;
+        Invalidate();
+    }
+
+    protected override void OnAttachedToWindow()
+    {
+        base.OnAttachedToWindow();
+        if (_rotationSpeedDeg != 0f) StartRotation();
+    }
+
+    protected override void OnDetachedFromWindow()
+    {
+        StopRotation();
+        base.OnDetachedFromWindow();
+    }
+
+    public override void OnWindowFocusChanged(bool hasWindowFocus)
+    {
+        base.OnWindowFocusChanged(hasWindowFocus);
+        if (hasWindowFocus && _rotationSpeedDeg != 0f) StartRotation();
     }
 
     protected override void OnSizeChanged(int w, int h, int oldw, int oldh)
@@ -74,6 +122,7 @@ public sealed class ExpressiveShapeView : View
         _width = w;
         _height = h;
         RebuildPath();
+        if (_running && _rotationSpeedDeg != 0f) ScheduleNextFrame();
     }
 
     private void RebuildPath()
@@ -106,7 +155,7 @@ public sealed class ExpressiveShapeView : View
         float angle = _staticRotationDeg;
         if (_rotationSpeedDeg != 0f)
         {
-            angle += (Environment.TickCount64 * 0.001f) * _rotationSpeedDeg;
+            angle += (SystemClock.UptimeMillis() * 0.001f) * _rotationSpeedDeg;
         }
 
         _paint.Color = _fillColor;
@@ -118,7 +167,8 @@ public sealed class ExpressiveShapeView : View
 
         if (_running && _rotationSpeedDeg != 0f)
         {
-            PostInvalidateOnAnimation();
+            _frameScheduled = false;
+            ScheduleNextFrame();
         }
     }
 }
